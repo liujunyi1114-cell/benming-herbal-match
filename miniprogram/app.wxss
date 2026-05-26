@@ -1,0 +1,21 @@
+page {
+  min-height: 100vh;
+  color: #1f241f;
+  background: #f7f4ed;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+
+button {
+  border-radius: 8px;
+}
+
+.primary-button {
+  color: #fff;
+  background: #a7435b;
+}
+
+.ghost-button {
+  color: #526943;
+  border: 1px solid #ded8c8;
+  background: #fffdfa;
+}

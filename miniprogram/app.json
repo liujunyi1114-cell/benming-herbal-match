@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "本命草本局",
+    "navigationBarBackgroundColor": "#526943",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f7f4ed"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

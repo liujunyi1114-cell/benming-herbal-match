@@ -1,0 +1,169 @@
+<view class="page">
+  <view class="hero">
+    <text class="eyebrow">Solar Terms Herbal Match</text>
+    <text class="title">本命草本局</text>
+    <text class="subtitle">食药同源草本饮，结合体质、节气、八字与星座生成专属配方。</text>
+  </view>
+
+  <view wx:if="{{!completed}}" class="panel">
+    <view class="section-title">
+      <text>个性化问卷</text>
+      <text>生成后自动隐藏，只展示测算结果</text>
+    </view>
+
+    <view class="field">
+      <text>姓名</text>
+      <input value="{{form.name}}" data-key="name" bindinput="onInput" placeholder="请输入姓名" />
+    </view>
+
+    <view class="field">
+      <text>出生日期</text>
+      <picker mode="date" value="{{form.birthdate}}" bindchange="onBirthdateChange">
+        <view class="picker">{{form.birthdate}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text>出生时辰</text>
+      <picker range="{{birthTimes}}" range-key="label" value="{{birthTimeIndex}}" bindchange="onBirthtimeChange">
+        <view class="picker">{{birthTimes[birthTimeIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text>出生地</text>
+      <input value="{{form.birthplace}}" data-key="birthplace" bindinput="onInput" placeholder="城市" />
+    </view>
+
+    <view class="field">
+      <text>近期想强化的能量</text>
+      <picker range="{{focusOptions}}" value="{{focusIndex}}" bindchange="onFocusChange">
+        <view class="picker">{{focusOptions[focusIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="question">
+      <text>聚会后你的能量更像是</text>
+      <radio-group data-key="EI" bindchange="onMbtiChange">
+        <label><radio value="E" checked="{{mbti.EI === 'E'}}" />被点亮</label>
+        <label><radio value="I" checked="{{mbti.EI === 'I'}}" />独处回血</label>
+      </radio-group>
+    </view>
+
+    <view class="question">
+      <text>做决定前你更信任</text>
+      <radio-group data-key="SN" bindchange="onMbtiChange">
+        <label><radio value="S" checked="{{mbti.SN === 'S'}}" />具体经验</label>
+        <label><radio value="N" checked="{{mbti.SN === 'N'}}" />直觉灵感</label>
+      </radio-group>
+    </view>
+
+    <view class="question">
+      <text>中医体质检测</text>
+      <block wx:for="{{constitutionQuestions}}" wx:key="type">
+        <view class="scale-row">
+          <text>{{item.text}}</text>
+          <slider min="0" max="3" step="1" value="{{item.score}}" data-type="{{item.type}}" bindchange="onConstitutionChange" show-value />
+        </view>
+      </block>
+    </view>
+
+    <view class="field">
+      <text>饮品命名</text>
+      <radio-group bindchange="onNamingModeChange">
+        <label><radio value="auto" checked="{{form.namingMode === 'auto'}}" />个性化生成饮品名字</label>
+        <label><radio value="manual" checked="{{form.namingMode === 'manual'}}" />为这杯饮品取名吧</label>
+      </radio-group>
+    </view>
+
+    <view wx:if="{{form.namingMode === 'manual'}}" class="field">
+      <text>饮品名字</text>
+      <input value="{{form.customDrinkName}}" data-key="customDrinkName" bindinput="onInput" placeholder="例如：春山好运茶" />
+    </view>
+
+    <button class="primary-button" bindtap="generateRecipe">生成专属配方</button>
+  </view>
+
+  <view wx:if="{{completed}}" class="panel result">
+    <view class="section-title">
+      <text>你的本命测算</text>
+      <text bindtap="editProfile">重新填写问卷</text>
+    </view>
+
+    <view class="summary-grid">
+      <view><text>星座</text><text>{{profile.zodiac}}</text></view>
+      <view><text>MBTI</text><text>{{profile.mbti}}</text></view>
+      <view><text>八字命盘</text><text>{{profile.baziText}}</text></view>
+      <view><text>中医体质</text><text>{{profile.constitution}}</text></view>
+    </view>
+
+    <view class="oracle">
+      <text>今日宜：{{profile.dailyGood}}</text>
+      <text>今日忌：{{profile.dailyAvoid}}</text>
+      <text>幸运色：{{profile.luckyColor}}</text>
+    </view>
+  </view>
+
+  <view class="panel drink-card">
+    <text class="label">Signature</text>
+    <text class="drink-name">{{recipe.drinkName}}</text>
+    <text class="drink-story">{{recipe.story}}</text>
+
+    <view class="ingredient-list">
+      <block wx:for="{{recipe.ingredients}}" wx:key="name">
+        <view class="ingredient">
+          <view>
+            <text>{{item.name}}</text>
+            <text>¥{{item.price}}</text>
+          </view>
+          <text>{{item.benefit}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="section-title">
+      <text>定制下单</text>
+      <text>接单后 3 天内发货到家</text>
+    </view>
+    <view class="steps">
+      <text>生成【{{form.name}}】专属配方</text>
+      <text>确认口味与周期</text>
+      <text>专属调配发货</text>
+    </view>
+
+    <view class="field">
+      <text>购买规格</text>
+      <picker range="{{plans}}" range-key="label" value="{{planIndex}}" bindchange="onPlanChange">
+        <view class="picker">{{plans[planIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text>甜度</text>
+      <picker range="{{sweetnessOptions}}" value="{{sweetnessIndex}}" bindchange="onSweetnessChange">
+        <view class="picker">{{sweetnessOptions[sweetnessIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text>收货人</text>
+      <input value="{{order.receiver}}" data-key="receiver" bindinput="onOrderInput" placeholder="姓名" />
+    </view>
+    <view class="field">
+      <text>手机号</text>
+      <input value="{{order.phone}}" data-key="phone" bindinput="onOrderInput" type="number" placeholder="用于配送联系" />
+    </view>
+    <view class="field">
+      <text>收货地址</text>
+      <textarea value="{{order.address}}" data-key="address" bindinput="onOrderInput" placeholder="省市区、街道、门牌号" />
+    </view>
+    <view class="field">
+      <text>忌口或备注</text>
+      <input value="{{order.note}}" data-key="note" bindinput="onOrderInput" placeholder="例如不要薄荷" />
+    </view>
+
+    <button class="primary-button" bindtap="submitOrder">提交订单并自动接单</button>
+  </view>
+</view>

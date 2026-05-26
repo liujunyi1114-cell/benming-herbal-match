@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>本命草本局</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="site-shell" id="siteShell">
+      <nav class="top-nav">
+        <div class="brand-mark">
+          <span>本命草本局</span>
+          <small>节气草本 · 食药同源 · 好运养护</small>
+        </div>
+        <div class="nav-actions">
+          <a href="#personal">个性化</a>
+          <a href="#member">会员</a>
+          <a href="#mall">补剂商城</a>
+        </div>
+      </nav>
+
+      <section class="hero-section">
+        <div class="hero-copy">
+          <span class="eyebrow" id="seasonEyebrow">今日节气 · 小满</span>
+          <h1>给你的体质，调一杯有来处的本命草本饮。</h1>
+          <p>
+            以中医体质辨识为底，叠入节气、八字五行、星座与 MBTI 的好运寓意，
+            生成可下单、可打卡、可积分兑换节气礼的个性化草本饮。
+          </p>
+          <div class="hero-buttons">
+            <a class="primary-link" href="#personal">开始测算</a>
+            <a class="ghost-link" href="#mall">查看营养补剂</a>
+          </div>
+        </div>
+
+        <aside class="season-card glass-card">
+          <span>当前时令</span>
+          <strong id="solarTermName">小满</strong>
+          <p id="solarTermMood">清润、谷香、轻盈祛湿</p>
+          <div class="season-line">
+            <i></i><i></i><i></i><i></i>
+          </div>
+        </aside>
+      </section>
+
+      <section class="content-grid">
+        <section class="workspace-card" id="personal">
+          <div class="section-heading">
+            <span>Personal Archive</span>
+            <h2>用户个性化档案</h2>
+            <p>每一组信息都可折叠保存为用户档案，生成结果后只展示星座、MBTI、八字、体质、喜忌与幸运色。</p>
+          </div>
+
+          <form id="profileForm" class="profile-form">
+            <details open>
+              <summary>基础身份</summary>
+              <div class="form-grid">
+                <label>
+                  姓名
+                  <input name="name" value="林知夏" autocomplete="name" required />
+                </label>
+                <label>
+                  出生日期
+                  <input name="birthdate" type="date" value="1996-04-18" required />
+                </label>
+                <label>
+                  出生时辰
+                  <select name="birthtime">
+                    <option value="23">子时 23:00-00:59</option>
+                    <option value="1">丑时 01:00-02:59</option>
+                    <option value="3">寅时 03:00-04:59</option>
+                    <option value="5">卯时 05:00-06:59</option>
+                    <option value="7">辰时 07:00-08:59</option>
+                    <option value="9" selected>巳时 09:00-10:59</option>
+                    <option value="11">午时 11:00-12:59</option>
+                    <option value="13">未时 13:00-14:59</option>
+                    <option value="15">申时 15:00-16:59</option>
+                    <option value="17">酉时 17:00-18:59</option>
+                    <option value="19">戌时 19:00-20:59</option>
+                    <option value="21">亥时 21:00-22:59</option>
+                  </select>
+                </label>
+                <label>
+                  出生地
+                  <input name="birthplace" value="上海" placeholder="上海 / 成都 / 香港" />
+                </label>
+              </div>
+            </details>
+
+            <details>
+              <summary>MBTI 快速问卷</summary>
+              <div class="choice-list">
+                <fieldset>
+                  <legend>聚会后你的能量更像是</legend>
+                  <label><input type="radio" name="qEI" value="E" checked />被点亮</label>
+                  <label><input type="radio" name="qEI" value="I" />独处回血</label>
+                </fieldset>
+                <fieldset>
+                  <legend>做决定前你更信任</legend>
+                  <label><input type="radio" name="qSN" value="S" />具体经验</label>
+                  <label><input type="radio" name="qSN" value="N" checked />直觉灵感</label>
+                </fieldset>
+                <fieldset>
+                  <legend>冲突里你更先照顾</legend>
+                  <label><input type="radio" name="qTF" value="T" />逻辑边界</label>
+                  <label><input type="radio" name="qTF" value="F" checked />感受关系</label>
+                </fieldset>
+                <fieldset>
+                  <legend>面对计划变化时你通常</legend>
+                  <label><input type="radio" name="qJP" value="J" />先稳定结构</label>
+                  <label><input type="radio" name="qJP" value="P" checked />顺势调整</label>
+                </fieldset>
+              </div>
+            </details>
+
+            <details>
+              <summary>中医体质检测</summary>
+              <div class="scale-list" id="constitutionScales">
+                <label data-constitution="气虚">容易疲乏、气短 <input type="range" min="0" max="3" value="0" /></label>
+                <label data-constitution="阳虚">怕冷、手脚偏凉 <input type="range" min="0" max="3" value="0" /></label>
+                <label data-constitution="阴虚">口干咽燥、夜间烦热 <input type="range" min="0" max="3" value="0" /></label>
+                <label data-constitution="湿热">面部出油、口苦口黏 <input type="range" min="0" max="3" value="0" /></label>
+                <label data-constitution="痰湿">身体困重、容易水肿 <input type="range" min="0" max="3" value="0" /></label>
+                <label data-constitution="气郁">胸闷叹气、情绪憋闷 <input type="range" min="0" max="3" value="0" /></label>
+                <label data-constitution="血瘀">肤色暗沉、局部刺痛 <input type="range" min="0" max="3" value="0" /></label>
+              </div>
+            </details>
+
+            <details>
+              <summary>命名与目标</summary>
+              <div class="form-grid">
+                <label>
+                  近期想强化的能量
+                  <select name="focus">
+                    <option>桃花与人缘</option>
+                    <option>财运与行动力</option>
+                    <option>专注与事业</option>
+                    <option>松弛与睡眠</option>
+                  </select>
+                </label>
+                <label>
+                  今日心境
+                  <select name="mood">
+                    <option>想被看见</option>
+                    <option>需要松弛</option>
+                    <option>想要桃花</option>
+                    <option>专注开工</option>
+                  </select>
+                </label>
+                <label>
+                  饮品命名
+                  <select name="namingMode" id="namingMode">
+                    <option value="auto">个性化生成饮品名字</option>
+                    <option value="manual">为这杯饮品取名吧</option>
+                  </select>
+                </label>
+                <label class="is-hidden" id="customNameWrap">
+                  饮品名字
+                  <input name="customDrinkName" placeholder="例如：春山好运茶" />
+                </label>
+              </div>
+            </details>
+
+            <button class="primary-button" type="submit">生成专属配方</button>
+          </form>
+        </section>
+
+        <aside class="result-rail">
+          <section class="result-card glass-card">
+            <span class="eyebrow">Result</span>
+            <h2 id="drinkName">林知夏的月光茉莉绿茶</h2>
+            <p id="drinkStory">生成后显示中医养护、食药同源与东西玄好运寓意。</p>
+            <div class="summary-grid" id="profileSummary"></div>
+          </section>
+
+          <section class="formula-card">
+            <div class="section-heading compact">
+              <span>Formula</span>
+              <h2>原料单价与养护作用</h2>
+            </div>
+            <div class="ingredient-grid" id="ingredientGrid"></div>
+            <p class="safe-note">以食药同源理念做日常茶饮养护，不替代药物治疗；孕期、哺乳期、慢病用药人群请先咨询专业人士。</p>
+          </section>
+        </aside>
+      </section>
+
+      <section class="member-section" id="member">
+        <div class="section-heading">
+          <span>Membership</span>
+          <h2>会员、充值、积分与节气礼</h2>
+          <p>设计为可注册个人用户：充值成为会员，打卡和购买都能获取积分，定量积分可兑换每个节气更新的小礼品。</p>
+        </div>
+        <div class="member-grid">
+          <article class="member-card featured">
+            <span>当前等级</span>
+            <h3>草本知己会员</h3>
+            <p>充值 ¥199 开通，享专属配方档案、节气提醒、生日饮与会员价。</p>
+            <button class="primary-button">注册并充值</button>
+          </article>
+          <article class="member-card">
+            <span>打卡积分</span>
+            <h3>每日饮用 +8</h3>
+            <p>连续 7 天额外 +38；上传饮品照片并记录体感，可积累体质变化档案。</p>
+          </article>
+          <article class="member-card">
+            <span>购买积分</span>
+            <h3>每消费 ¥1 得 1 分</h3>
+            <p>积分可兑换节气小礼，也可抵扣后续配方包。</p>
+          </article>
+          <article class="member-card gift-card">
+            <span id="giftTerm">小满节气礼</span>
+            <h3 id="giftName">艾草驱蚊香膏</h3>
+            <p id="giftDesc">满 680 积分可换，随下一次订单寄出；节气更新一次。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="order-section">
+        <div class="section-heading">
+          <span>Order</span>
+          <h2>定制下单</h2>
+          <p>生成【<b id="orderUserName">林知夏</b>】专属配方，确认口味与周期后，接单定制发货到家。</p>
+        </div>
+        <div class="order-grid">
+          <label>
+            购买规格
+            <select id="planInput">
+              <option value="单杯尝鲜" data-price="19.9">单杯尝鲜 ¥19.9</option>
+              <option value="3日装" data-price="49">3 日装 ¥49</option>
+              <option value="7日装" data-price="99">7 日装 ¥99</option>
+            </select>
+          </label>
+          <label>
+            甜度
+            <select>
+              <option>少糖</option>
+              <option selected>微甜</option>
+              <option>无糖</option>
+            </select>
+          </label>
+          <label>
+            收货人
+            <input placeholder="你的姓名" />
+          </label>
+          <label>
+            手机号
+            <input placeholder="用于配送联系" />
+          </label>
+        </div>
+        <button class="primary-button wide">购买此配方 · <span id="orderPrice">¥19.9</span></button>
+      </section>
+
+      <section class="mall-section" id="mall">
+        <div class="section-heading">
+          <span>Supplement Mall</span>
+          <h2>膳行天下营养补剂专区</h2>
+          <p>根据体质表单生成个性化推荐；其他商品按功能分类展示。价格未在资料中明确的，先留空。</p>
+        </div>
+
+        <div class="mall-toolbar">
+          <button class="filter-button is-active" data-category="all">全部</button>
+          <button class="filter-button" data-category="控糖代谢">控糖代谢</button>
+          <button class="filter-button" data-category="肠道免疫">肠道免疫</button>
+          <button class="filter-button" data-category="脑力营养">脑力营养</button>
+          <button class="filter-button" data-category="草本茶饮">草本茶饮</button>
+          <button class="filter-button" data-category="特医特膳">特医特膳</button>
+        </div>
+
+        <div class="recommend-band" id="supplementRecommend">
+          <span>个性化推荐</span>
+          <strong>平和体质：优先选择轻养护、肠道与基础营养支持类产品。</strong>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+    </main>
+
+    <dialog id="productDialog">
+      <button class="dialog-close" id="dialogClose">×</button>
+      <div id="dialogBody"></div>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
